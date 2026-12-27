@@ -1,0 +1,139 @@
+/* ==========================================================================
+   style.css: shared by every page
+   1. Fonts  2. Settings  3. Base  4. Helpers  5. Headings  6. Buttons and links
+   7. Header  8. Form fields  9. Video player  10. Footer
+   Styles start from mobile. Wider screens are in responsive.css.
+   ========================================================================== */
+
+/* 1. Fonts */
+@font-face { font-family: 'Unbounded'; src: url(../font/unbounded-variable.woff2) format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Onest'; src: url(../font/onest-variable.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+/* Fallbacks sized to match, so the page does not jump when the fonts arrive */
+@font-face { font-family: 'Unbounded Fallback'; src: local('Arial'); size-adjust: 122%; ascent-override: 82%; descent-override: 20%; }
+@font-face { font-family: 'Onest Fallback'; src: local('Arial'); size-adjust: 103%; ascent-override: 94%; descent-override: 30%; }
+
+/* 2. Settings */
+:root {
+    --red: #e83c3c;
+    --red-text: #c42525;      /* deeper red for small text, for contrast */
+    --grey: #8e908f;
+    --ink: #242628;
+    --text: #55595b;
+    --pale: #f5f6f6;
+    --blush: #fdeceb;
+    --line: #a9adae;
+    --font-head: 'Unbounded', 'Unbounded Fallback', sans-serif;
+    --font-text: 'Onest', 'Onest Fallback', sans-serif;
+    --shadow: 0 1.1rem 3rem -.9rem rgba(40, 45, 50, .28);
+    --gap-section: clamp(4.5rem, 11vw, 10.5rem);
+}
+
+/* 3. Base */
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6; color: var(--text); background: #fff; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-head); color: var(--ink); font-weight: 600; line-height: 1.25; letter-spacing: -.03em; margin: 0; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--red-text); }
+img { max-width: 100%; height: auto; display: block; }
+main { position: relative; }
+section { position: relative; z-index: 1; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: .4rem; }
+.container { position: relative; width: 100%; max-width: 83.5rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+/* 4. Helpers */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.text-center { text-align: center; }
+.icon { width: 1em; height: 1em; fill: currentColor; flex: none; display: block; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; background: var(--ink); color: #fff; padding: .8rem 1.2rem; border-radius: .6rem; }
+.skip-link:focus { top: 1rem; color: #fff; }
+.hide-robot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* 5. Headings */
+.sec-title { font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+.sec-title strong, .fan-title strong, .postcard h2 strong { font-weight: 600; color: var(--red); }
+.sec-lead { margin-top: 1rem; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); text-wrap: balance; }
+.sec-head { display: grid; gap: 1.25rem; }
+
+/* 6. Buttons and links */
+.btn-xf { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 3.75rem; padding: .6rem 1.4rem; border: 0; border-radius: 2rem; background: var(--red); color: #fff; font: 700 1.1875rem/1.2 var(--font-text); transition: background-color .25s, color .25s, transform .25s, box-shadow .25s; }
+.btn-xf:hover { background: var(--red-text); color: #fff; transform: translateY(-2px); }
+.btn-xf .icon { font-size: 1.45rem; }
+.btn-outline { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--grey); }
+.btn-outline:hover { background: var(--ink); color: #fff; box-shadow: none; }
+.btn-small { min-height: 3.1rem; font-size: 1.03rem; font-weight: 600; padding-inline: 1.5rem; }
+.text-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-weight: 700; color: var(--red-text); }
+.text-link .icon { font-size: 1.4rem; transition: transform .25s; }
+.text-link:hover .icon { transform: translateX(.35rem); }
+
+/* 7. Header */
+.site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 50; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; }
+.brand img { width: 11rem; }
+.site-header.sticky { position: fixed; background: #fff; box-shadow: 0 .4rem 2rem -.8rem rgba(40, 45, 50, .25); animation: header-down .4s; }
+@keyframes header-down { from { transform: translateY(-100%); } }
+.menu-toggle, .sub-toggle, .dialog-close { display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; background: none; color: var(--ink); font-size: 1.7rem; border-radius: 50%; }
+.menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+.menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+.main-nav { position: absolute; left: 0; right: 0; top: 100%; display: none; max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; background: #fff; padding: .5rem 1.25rem 2rem; box-shadow: 0 2rem 2.5rem -1.5rem rgba(40, 45, 50, .3); }
+.main-nav.open { display: block; }
+.main-nav a:not(.btn-xf) { display: block; padding: .8rem 0; color: var(--ink); font-weight: 500; font-size: 1.125rem; }
+.main-nav a:not(.btn-xf):hover { color: var(--red-text); }
+.main-nav > ul { margin-bottom: 1.25rem; }
+.main-nav > ul > li { border-bottom: 1px solid #eceeee; }
+.has-sub { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.sub-toggle { font-size: 1.15rem; }
+.sub-toggle .icon { transition: transform .25s; }
+.sub-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.sub-menu { display: none; grid-column: 1 / -1; padding: 0 0 .8rem 1rem; }
+.sub-toggle[aria-expanded="true"] + .sub-menu { display: block; }
+.main-nav .sub-menu a { padding: .6rem 0; font-size: 1.0625rem; }
+
+/* 8. Form fields */
+.field label { font-weight: 600; color: var(--ink); }
+.field input, .field select, .field textarea { width: 100%; border: 0; border-bottom: 1.5px solid #7d8182; border-radius: 0; background: transparent; color: var(--ink); font: 400 1.0625rem/1.5 var(--font-text); padding: .55rem .2rem; }
+.field input::placeholder { color: #6d7173; }
+.field :is(input, select, textarea):focus { outline: none; border-color: var(--red); box-shadow: 0 2px 0 var(--red); }
+.field [aria-invalid="true"] { border-color: var(--red-text); }
+.text-danger { display: block; color: var(--red-text); font-size: .94rem; font-weight: 500; line-height: 1.4; padding-top: .35rem; }
+
+/* 9. Video player */
+.video-dialog { width: min(68rem, calc(100vw - 2rem)); max-width: none; padding: 0; border: 0; background: none; overflow: visible; }
+.video-dialog::backdrop { background: rgba(20, 21, 22, .82); }
+.video-box { aspect-ratio: 16 / 9; background: #000; border-radius: 1rem; overflow: hidden; }
+.video-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.dialog-close { margin: 0 0 .6rem auto; background: #fff; font-size: 1.4rem; }
+
+/* 10. Footer */
+.site-footer { position: relative; z-index: 1; padding-top: 3.5rem; font-size: 1.0625rem; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 1.5rem; }
+.footer-brand { grid-column: 1 / -1; }
+.footer-brand img { width: 13.4rem; margin-bottom: 1.4rem; }
+address { font-style: normal; margin: 0; }
+address a { display: block; width: fit-content; padding-block: .3rem; }
+address br + a, address a:first-of-type { margin-top: .6rem; }
+.social { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--pale); color: var(--ink); font-size: 1.35rem; transition: background-color .25s, color .25s; }
+.social a:hover { background: var(--red); color: #fff; }
+.footer-title { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--ink); font-weight: 600; font-size: 1.125rem; }
+.footer-title .icon { color: var(--red); font-size: 1.45rem; }
+.footer-grid nav a { display: block; padding: .32rem 0; }
+.country-pages { margin-top: 2.2rem; }
+.country-pages summary { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; color: var(--ink); font-weight: 600; cursor: pointer; list-style: none; }
+.country-pages summary::-webkit-details-marker { display: none; }
+.country-pages[open] .caret { transform: rotate(180deg); }
+.country-pages ul { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; padding-top: .6rem; }
+.country-pages li a { display: block; min-width: 1.6rem; padding: .3rem 0; }
+.footer-letters { width: 100%; max-width: 90rem; margin: 1.5rem auto 0; }
+.footer-bottom { display: grid; gap: .75rem; padding-block: .75rem 2rem; font-size: 1rem; }
+.footer-bottom ul { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+.footer-bottom li a { display: block; padding: .3rem 0; }
+
+/* Dotted flight path, drawn by main.js on wide screens only */
+.flight, .flight-butterfly { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { overflow-x: clip; scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
