@@ -1,0 +1,42 @@
+# Builds the homepage from index.php after every change and puts it on GitHub Pages.
+# For review only. It does not touch xcodefix.com.
+name: Update preview link
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the page
+        run: |
+          set -e
+          for f in index.php includes/*.php; do php -l "$f"; done
+          mkdir site
+          php -d display_errors=stderr index.php > site/index.html
+          grep -q '</html>' site/index.html
+          # Keep the preview out of search engines, and stop the form from sending
+          sed -i 's|<meta name="viewport"|<meta name="robots" content="noindex, nofollow">\n    <meta name="viewport"|' site/index.html
+          sed -i "s|</body>|<script>document.addEventListener('submit',function(e){if(e.defaultPrevented)return;e.preventDefault();alert('This is a preview, so nothing was sent.')})</script>\n</body>|" site/index.html
+          cp -r assets site/assets
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
