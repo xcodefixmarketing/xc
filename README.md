@@ -1,11 +1,11 @@
-# Xcodefix homepage: local version
+# Xcodefix homepage
 
-Nothing here has been uploaded or published.
+New homepage, ready for review. It is not live on xcodefix.com.
 
 ## Open it
 
 - Quick look: double-click `preview.html`. It is a saved copy for review only. Do not upload it.
-- Real version: in this folder run `php -S localhost:8000`, then open `http://localhost:8000`. XAMPP or WAMP should also work. Written for PHP 7.4 or newer, tested on PHP 8.3 only.
+- Real version: download the repository, then in this folder run `php -S localhost:8000`, then open `http://localhost:8000`. XAMPP or WAMP should also work. Written for PHP 7.4 or newer, tested on PHP 8.3 only.
 
 ## Folder structure
 
@@ -24,7 +24,7 @@ assets/js/main.js           menu, counters, fan, video player, form checks, flig
 assets/images/              logo, home, services, clients, testimonials, icons
 ```
 
-All files in this folder are new. No existing Xcodefix file was changed.
+All files here are new. No existing Xcodefix file was changed.
 
 New page: copy the top of `index.php`, set `$page`, and include `head.php`, `header.php` and `footer.php`. Give each page type its own stylesheet in `$page['css']`. Set `'grid' => true` when a page needs Bootstrap columns.
 
